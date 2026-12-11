@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+html { font-size: 18px; }
+html {font-size: 97%;}
+.fc .event-chip { font-weight: 700; }
+.week-clickable .fc-daygrid-day { cursor: pointer; }
+
+/*calendar font size*/
+    .fc { font-size: 0.7rem; }
+
+    .fc .fc-toolbar-title { font-size: 1rem; }
+    .fc .fc-toolbar.fc-header-toolbar { margin-bottom: 0.4rem; }
+    .fc .fc-button { font-size: 0.7rem; padding: 0.2rem 0.5rem; }
+
+    .fc .fc-col-header-cell-cushion { font-size: 0.7rem; padding: 2px 4px; }
+    .fc .fc-daygrid-day-number { font-size: 0.7rem; padding: 2px 4px; }
+
+    .fc .fc-event { font-size: 0.65rem; }
+    .fc .fc-event-title { padding: 0 2px; }
+    .fc .fc-daygrid-more-link { font-size: 0.65rem; }
+
+    .fc .subtask-event { margin-left: 10px; }
+
+/*color*/
+    .fc {
+    --fc-button-bg-color: #6366f1;
+    --fc-button-border-color: #6366f1;
+    --fc-button-hover-bg-color: #4f46e5;
+    --fc-button-hover-border-color: #4f46e5;
+    --fc-button-active-bg-color: #4338ca;
+    --fc-button-active-border-color: #4338ca;
+    --fc-today-bg-color: #eef2ff;
+    --fc-border-color: #d1d5db;
+    --fc-page-bg-color: #ffffff;
+    --fc-neutral-bg-color: #e5e7eb;
+    --fc-more-link-bg-color: #eef2ff;
+    }
+    .fc .fc-toolbar-title { color: #4338ca; }
+    .fc .fc-col-header-cell { background: #e5e7eb; }
+    .fc .fc-more-link { color: #4f46e5; }
+    /* weekday row: indigo bar, white text, like the other headers */
+    .fc .fc-col-header-cell {
+    background: #6366f1;
+    }
+    .fc .fc-col-header-cell-cushion {
+    color: #ffffff;
+    font-size: 0.7rem;
+    padding: 2px 4px;
+    }
+    /* date numbers */
+    .fc .fc-daygrid-day-number {
+    color: #4338ca;
+    font-size: 0.7rem;
+    padding: 2px 4px;
+    }
+    /* days from the previous/next month */
+    .fc .fc-day-other .fc-daygrid-day-number {
+    color: #a5b4fc;
+    }
+    /* today's number gets a filled circle */
+    .fc .fc-day-today .fc-daygrid-day-number {
+    background: #6366f1;
+    color: #ffffff;
+    border-radius: 9999px;
+    margin: 2px;
+    min-width: 1.4em;
+    text-align: center;
+    }
