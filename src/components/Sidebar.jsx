@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { priorityDot, priorityRank, classStyle } from '../utils/colors';
-import { CLASS_NAMES, classLabel } from '../utils/labels';
+import { priorityDot, priorityRank } from '../utils/colors';
+import { classLabel, classStyle } from '../utils/classes';
 import { isFinishedPast, isLate ,effectiveDoDate} from '../utils/taskState';
 import { todayString, parseDate } from '../utils/dates'
+import { getClasses } from '../utils/classes'
 
 const MODE_LABELS = { due: 'Due Date', do: 'Do Date', class: 'Class' };
 function formatDate(dateString) {
@@ -44,7 +45,7 @@ function Sidebar({tasks, onAddClick, onTaskClick, onToggle, modes = ['do','class
     return !parentShown || keyOf(parent) !== key;
   });
   const standaloneIds = new Set(standalone.map(s => s.id));
-  const seed = isClass ? Object.fromEntries(Object.keys(CLASS_NAMES).map(k => [k, []])): {};
+  const seed = isClass ? Object.fromEntries(['', ...getClasses().map((c) => c.id)].map((k) => [k, []])): {};
   const grouped = [...topLevel, ...standalone].reduce((acc, task) => {
     const key = keyOf(task);
     if (!acc[key]) acc[key] = [];
@@ -107,8 +108,8 @@ function Sidebar({tasks, onAddClick, onTaskClick, onToggle, modes = ['do','class
                   <span>{list.length}</span>
                 </h3>
               ) : (
-                <h3 className="text-sm text-gray-600 mb-1">
-                  {headingFor(key)} <span className="text-gray-400">({list.length})</span>
+                <h3 className={`mb-1 rounded px-2 py-1 text-sm font-medium ${isClass && key ? classStyle(key) : 'text-gray-600'}`}>
+                  {headingFor(key)} <span className="opacity-60">({list.length})</span>
                 </h3>
               )}
 

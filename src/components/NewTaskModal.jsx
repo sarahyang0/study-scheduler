@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { isFinishedPast } from '../utils/taskState';
+import { getClasses } from '../utils/classes'
 
 function Field({ label, value, onChange, type = 'text' }) {
     return (
@@ -30,7 +31,7 @@ function SelectField({ label, value, onChange, children}){
 
 
 
-function NewTaskModal({ task, tasks, defaultDate = '', onSave, onClose }) {
+function NewTaskModal({ task, tasks, defaultDate = '', onSave, onClose, }) {
     const [form, setForm] = useState({
         title: task?.title ?? '',
         class: task?.class ?? '',
@@ -78,12 +79,9 @@ function NewTaskModal({ task, tasks, defaultDate = '', onSave, onClose }) {
                     <Field label="Name*" value={form.title} onChange={v=>update('title', v)}/>
                     <SelectField label="Class" value={form.class} onChange={v=>update('class', v)}>
                         <option value="">N/A</option>
-                        <option value="physics">AP Physics C</option>
-                        <option value="linAlg">Linear Algebra</option>
-                        <option value="research">AP Research</option>
-                        <option value="psychology">AP Psychology</option>
-                        <option value="cs">Advanced Topics</option>
-                        <option value="wbl">Work Based Learning</option>
+                        {getClasses().map((c) => (
+                            <option key={c.id} value={c.id}>{c.name}</option>
+                        ))}
                     </SelectField>
                     <SelectField label="Type" value={form.type} onChange={v=>update('type', v)}>
                         <option value="misc">Miscellaneous</option>

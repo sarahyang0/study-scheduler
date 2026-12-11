@@ -25,16 +25,12 @@ export const priorityDot = task => PRIORITIES[effectivePriority(task)]?.dot ?? '
 export const priorityHex = task => PRIORITIES[effectivePriority(task)]?.hex ?? '#9ca3af';
 export const priorityRank = task => PRIORITIES[effectivePriority(task)]?.rank ?? 3;
 
-
-// keys = the values the Class dropdown stores
 const CLASS_COLORS = {
-  physics: 'bg-purple-200 text-purple-900',   // AP Physics C
-  linAlg: 'bg-cyan-200 text-cyan-900',        // LinAlg & MultiVar Calc
-  research: 'bg-pink-200 text-pink-900',      // AP Research
-  psychology: 'bg-green-200 text-green-900',  // AP Psychology
-  cs: 'bg-orange-200 text-orange-900',        // Advanced Topics
-  wbl: 'bg-teal-200 text-teal-900',           // Workplace Learning
+  math: 'bg-sky-200 text-sky-900',
+  science: 'bg-emerald-200 text-emerald-900',
+  english: 'bg-amber-200 text-amber-900',
 };
+
 export function classStyle(name) {
   if (!name) return 'bg-gray-200 text-gray-700';
   return CLASS_COLORS[name] ?? 'bg-gray-200 text-gray-700';

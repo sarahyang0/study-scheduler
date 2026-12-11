@@ -23,12 +23,9 @@ const TYPE_LABELS = {
 
 export const CLASS_NAMES = {
   '': 'N/A',
-  cs: 'Advanced Topics',
-  physics: 'AP Physics C',
-  wbl: 'Work Based Learning',
-  linAlg: 'Linear Algebra',
-  research: 'AP Research',
-  psychology: 'AP Psychology',
+  math: 'Math',
+  science: 'Science',
+  english: 'English',
 };
 
 export const classLabel = value => CLASS_NAMES[value ?? ''] ?? value;

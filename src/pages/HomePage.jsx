@@ -25,7 +25,12 @@ function HomePage({ tasks, userEvents, budgetFor, toggleDone, onAddClick, onAddE
                         </div>
                     </div>
                     <div className="flex-1 min-h-0">
-                        <Calendar tasks={tasks} userEvents={userEvents} onTaskClick={onTaskClick} onEventClick={onEventClick}/>
+                        <Calendar 
+                            tasks={tasks} 
+                            userEvents={userEvents} 
+                            onTaskClick={onTaskClick} 
+                            onEventClick={onEventClick} 
+                            onToggle={toggleDone}/>
                     </div>
                 </div>
             </div>

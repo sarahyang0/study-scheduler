@@ -9,6 +9,7 @@ import CalendarPage from './pages/CalendarPage';
 import TasksPage from './pages/TasksPage';
 import { startOfWeek } from './utils/dates';
 import DayChoiceModal from './components/DayChoiceModal';
+import { getClasses, saveClasses } from './utils/classes'
 
 function NavItem({to, children}) {
   return (
@@ -135,6 +136,19 @@ function App() {
   const [dayChoice, setDayChoice] = useState(null);   // the day that was clicked
   const [prefillDate, setPrefillDate] = useState('');  // date to start the form on
 
+  //classes:
+  const [classes, setClasses] = useState(getClasses())
+  function updateClasses(next) {
+    saveClasses(next)
+    setClasses(next)
+  }
+  function deleteClass(id) {
+    updateClasses(classes.filter((c) => c.id !== id))
+    setTasks((prev) => prev.map((t) => (t.class === id ? { ...t, class: '' } : t)))
+  }
+
+
+
   return (
     <div className="min-h-screen bg-gray-100"> 
       {/*navbar*/}
@@ -161,7 +175,9 @@ function App() {
             tasks={tasks} 
             userEvents={events} 
             onTaskClick={setSelectedTask} 
-            onEventClick={setEditingEvent} />} />
+            onEventClick={setEditingEvent} 
+            onToggle={toggleDone}
+            />} />
         <Route path="/study-budget" element={<StudyBudgetPage
             tasks={tasks}
             budgetFor={budgetFor}
@@ -183,7 +199,10 @@ function App() {
             tasks={tasks} 
             toggleDone={toggleDone} 
             onAddClick={() => setShowNewTask(true)} 
-            onTaskClick={setSelectedTask}/>}/>
+            onTaskClick={setSelectedTask}
+            classes={classes}
+            onChangeClasses={updateClasses}
+            onDeleteClass={deleteClass}/>}/>
       </Routes>
 
 

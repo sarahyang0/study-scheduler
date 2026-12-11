@@ -66,7 +66,7 @@ export function buildEvents(tasks, userEvents = [], eventsLast = false) {
 
 
 
-function Calendar({ tasks, userEvents = [], onTaskClick, onEventClick, maxEvents = true }) {
+function Calendar({ tasks, userEvents = [], onTaskClick, onEventClick, maxEvents = true, onToggle}) {
     return (
         <div className="bg-gray-200 flex flex-col h-full">
             <div className="p-2 bg-white flex-1 min-h-0">
